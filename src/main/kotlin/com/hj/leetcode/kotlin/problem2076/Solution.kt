@@ -16,9 +16,8 @@ class Solution {
         val successful = BooleanArray(requests.size)
         for ((i, request) in requests.withIndex()) {
             val (u, v) = request
-            val acted = !uf.isConnected(u, v)
             val succeeded =
-                !acted ||
+                uf.isConnected(u, v) ||
                     restrictions.none { (x, y) ->
                         (uf.isConnected(u, x) && uf.isConnected(v, y)) ||
                             (uf.isConnected(u, y) && uf.isConnected(v, x))
