@@ -5,8 +5,7 @@ package com.hj.leetcode.kotlin.problem1201
  */
 class Solution {
     // Complexity:
-    // Time O(Log(nM)+LogP) and Space O(1) where M is the minimum of a, b and c,
-    // and P is the product of a, b and c.
+    // Time O(LogM) and Space O(1) where M is the LCM of a, b and c.
     fun nthUglyNumber(
         n: Int,
         a: Int,
