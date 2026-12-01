@@ -27,9 +27,13 @@ class Solution {
                 lcm(b, lcm(c, a)),
             )
 
+        // The number of ugly numbers in every cycle starting from 1 is the same.
+        val cycle = inclusionExclusion.last()
+        val uglyPerCycle = inclusionExclusion.sumOf { cycle / it }
+
         // Binary search for the nth ugly number in the range [left, right + 1]
-        var left = 1L
-        var right = minOf(a, b, c) * n
+        var left = n / uglyPerCycle * cycle
+        var right = left + cycle
         while (left <= right) {
             val mid = (left + right) ushr 1
             val count = inclusionExclusion.sumOf { mid / it }
