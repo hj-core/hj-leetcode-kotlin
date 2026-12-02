@@ -24,11 +24,10 @@ class Solution {
                 freq[result[node] - 'a']++
             }
 
-            val sortedNodes = group.sorted()
             var i = 0
             for (j in freq.indices) {
                 repeat(freq[j]) {
-                    result[sortedNodes[i]] = 'a' + j
+                    result[group[i]] = 'a' + j
                     i++
                 }
             }
@@ -60,19 +59,11 @@ class Solution {
                 return
             }
 
-            when {
-                rank[x] < rank[y] -> {
-                    parent[x] = y
-                }
-
-                rank[x] > rank[y] -> {
-                    parent[y] = x
-                }
-
-                else -> {
-                    parent[y] = x
-                    rank[x]++
-                }
+            if (rank[x] < rank[y]) {
+                parent[x] = y
+            } else {
+                parent[y] = x
+                rank[x] = maxOf(rank[x], rank[y] + 1)
             }
         }
     }
