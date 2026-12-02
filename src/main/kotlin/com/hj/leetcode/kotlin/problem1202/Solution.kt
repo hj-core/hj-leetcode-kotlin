@@ -5,7 +5,7 @@ package com.hj.leetcode.kotlin.problem1202
  */
 class Solution {
     // Complexity:
-    // Time O(M+NLogN) and Space O(N) where N is the length of s and M is
+    // Time O(M+N) and Space O(N) where N is the length of s and M is
     // the length of pairs.
     fun smallestStringWithSwaps(
         s: String,
