@@ -60,8 +60,8 @@ class Solution {
                 dfs(
                     groupEnd,
                     adjacencyList,
-                    inPath,
                     visited,
+                    inPath,
                     topology,
                 )
             if (hasCycle) {
@@ -73,8 +73,8 @@ class Solution {
                 dfs(
                     node,
                     adjacencyList,
-                    inPath,
                     visited,
+                    inPath,
                     topology,
                 )
             if (hasCycle) {
@@ -90,8 +90,8 @@ class Solution {
     private fun dfs(
         node: Int,
         adjacencyList: Array<MutableList<Int>>,
-        inPath: BooleanArray,
         visited: BooleanArray,
+        inPath: BooleanArray,
         topology: MutableList<Int>,
     ): Boolean {
         if (inPath[node]) {
@@ -104,7 +104,7 @@ class Solution {
         inPath[node] = true
         visited[node] = true
         for (next in adjacencyList[node]) {
-            val hasCycle = dfs(next, adjacencyList, inPath, visited, topology)
+            val hasCycle = dfs(next, adjacencyList, visited, inPath, topology)
             if (hasCycle) {
                 return true
             }
