@@ -13,17 +13,17 @@ class Solution {
         var prefixSum = nums.sumOf { it.toLong() }
         var suffixSum = 0L
         var minDiff = prefixSum / n
-        var minIndex = n - 1
-        for (j in n - 1 downTo 1) {
-            prefixSum -= nums[j]
-            suffixSum += nums[j]
-            val diff = abs(prefixSum / j - suffixSum / (n - j))
+        var minNextIndex = n
+        for (next in n - 1 downTo 1) {
+            prefixSum -= nums[next]
+            suffixSum += nums[next]
+            val diff = abs(prefixSum / next - suffixSum / (n - next))
             if (diff <= minDiff) {
-                minIndex = j - 1
+                minNextIndex = next
                 minDiff = diff
             }
         }
 
-        return minIndex
+        return minNextIndex - 1
     }
 }
