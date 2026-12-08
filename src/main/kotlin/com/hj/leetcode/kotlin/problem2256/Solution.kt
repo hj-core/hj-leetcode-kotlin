@@ -1,33 +1,29 @@
 package com.hj.leetcode.kotlin.problem2256
 
+import kotlin.math.abs
+
 /**
  * LeetCode page: [2256. Minimum Average Difference](https://leetcode.com/problems/minimum-average-difference/);
  */
 class Solution {
-    /* Complexity:
-     * Time O(|nums|) and Space O(1);
-     */
+    // Complexity:
+    // Time O(N) and Space O(1) where N is the length of nums.
     fun minimumAverageDifference(nums: IntArray): Int {
-        val totalSum = nums.fold(0L) { acc, i -> acc + i }
-        var leftSum = 0L
-        var minAbsAverageDiff = Long.MAX_VALUE
-        var indexOfMin = -1
-
-        for ((index, num) in nums.withIndex()) {
-            leftSum += num
-            val leftSize = index + 1
-            val leftAverage = leftSum / leftSize
-
-            val rightSum = totalSum - leftSum
-            val rightSize = nums.size - leftSize
-            val rightAverage = if (rightSize == 0) 0 else rightSum / rightSize
-
-            val absAverageDiff = Math.abs(leftAverage - rightAverage)
-            if (absAverageDiff < minAbsAverageDiff) {
-                minAbsAverageDiff = absAverageDiff
-                indexOfMin = index
+        val n = nums.size
+        var prefixSum = nums.sumOf { it.toLong() }
+        var suffixSum = 0L
+        var minDiff = prefixSum / n
+        var minIndex = n - 1
+        for (j in n - 1 downTo 1) {
+            prefixSum -= nums[j]
+            suffixSum += nums[j]
+            val diff = abs(prefixSum / j - suffixSum / (n - j))
+            if (diff <= minDiff) {
+                minIndex = j - 1
+                minDiff = diff
             }
         }
-        return indexOfMin
+
+        return minIndex
     }
 }
