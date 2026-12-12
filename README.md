@@ -863,6 +863,7 @@ at [LeetCode](https://leetcode.com/hj-core/).
 | [3946. Maximum Number of Items From Sale I](https://leetcode.com/problems/maximum-number-of-items-from-sale-i/)                                                                                 | [Solution](src/main/kotlin/com/hj/leetcode/kotlin/problem3946/Solution.kt)                                                                               | 2026-11-27    |
 | [3947. Maximum Number of Items From Sale II](https://leetcode.com/problems/maximum-number-of-items-from-sale-ii/)                                                                               | [Solution](src/main/kotlin/com/hj/leetcode/kotlin/problem3947/Solution.kt), [Solution2](src/main/kotlin/com/hj/leetcode/kotlin/problem3947/Solution2.kt) | 2026-11-28    |
 | [3970. Shortest Path With At Most K Consecutive Identical Characters](https://leetcode.com/problems/shortest-path-with-at-most-k-consecutive-identical-characters/)                             | [Solution](src/main/kotlin/com/hj/leetcode/kotlin/problem3970/Solution.kt)                                                                               | 2026-10-30    |
+| [3983. Subsequence After One Replacement](https://leetcode.com/problems/subsequence-after-one-replacement/)                                                                                     | [Solution](src/main/kotlin/com/hj/leetcode/kotlin/problem3983/Solution.kt), [Solution2](src/main/kotlin/com/hj/leetcode/kotlin/problem3983/Solution2.kt) | 2026-12-11    |
 
 ### Easy
 
