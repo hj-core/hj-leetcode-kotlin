@@ -25,8 +25,8 @@ class Solution {
                     groups.add(intArrayOf(r, c, r, c))
                 } else {
                     groupIndex[c] = index
-                    groups[index][0] = minOf(groups[index][0], r)
-                    groups[index][1] = minOf(groups[index][1], c)
+                    groups[index][0] = r
+                    groups[index][1] = c
                 }
             }
         }
