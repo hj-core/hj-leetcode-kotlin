@@ -22,14 +22,8 @@ class Solution {
         // dp[i]:= minimumCost(nums[i..], cost[i..], k)
         val dp = LongArray(n + 1)
         for (i in n - 1 downTo 0) {
-            dp[i] = (suffixNumsSum[i] + k) * suffixCostSum[i]
-            for (j in (i + 1)..<n) {
-                dp[i] =
-                    minOf(
-                        dp[i],
-                        dp[j] + (suffixNumsSum[i] - suffixNumsSum[j] + k) * suffixCostSum[i],
-                    )
-            }
+            dp[i] = (suffixNumsSum[i] + k) * suffixCostSum[i] +
+                (i + 1).rangeTo(n).minOf { dp[it] - suffixNumsSum[it] * suffixCostSum[i] }
         }
         return dp[0]
     }
