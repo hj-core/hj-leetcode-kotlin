@@ -17,7 +17,10 @@ class Solution {
         }
 
         freq.sortDescending()
-        val keptLen = (0..<minOf(freq.size, k)).sumOf { freq[it] }
-        return s.length - keptLen
+        return if (k < freq.size / 2) {
+            s.length - (0..<k).sumOf { freq[it] }
+        } else {
+            (k..<freq.size).sumOf { freq[it] }
+        }
     }
 }
