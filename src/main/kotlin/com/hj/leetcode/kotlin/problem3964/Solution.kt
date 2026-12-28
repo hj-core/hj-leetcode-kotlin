@@ -5,7 +5,7 @@ package com.hj.leetcode.kotlin.problem3964
  */
 class Solution {
     // Complexity:
-    // Time O(N) and Space O(1) where N is the length of lights.
+    // Time O(N) and Space O(N) where N is the length of lights.
     fun minLights(lights: IntArray): Int {
         val knownRange = IntArray(lights.size) { -1 }
         for ((i, v) in lights.withIndex()) {
